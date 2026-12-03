@@ -1,0 +1,276 @@
+/* ============================================================
+   Trabalhos / Hotmart — página de detalhe do case
+   Baseado em:
+   - Layout Desktop (node 1541:808, "work-design-hotmart: 1280-1920px")
+   - Layout Mobile  (node 1567:503, "work-design-hotmart: 320-1279px")
+   ============================================================ */
+
+.cp.case-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: clip;
+  gap: var(--spacing-12); /* 48px mobile */
+  padding: var(--spacing-12) var(--spacing-6); /* 48px 24px mobile */
+}
+
+/* -------- header -------- */
+.cp .case-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px */
+  width: 100%;
+  text-transform: uppercase;
+}
+
+.cp .case-overline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-overline-size);
+  letter-spacing: var(--typography-overline-letter-spacing);
+  color: var(--color-body);
+  text-transform: uppercase;
+}
+
+.cp .case-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+}
+
+.cp .case-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--color-heading);
+  letter-spacing: var(--typography-display-header-letter-spacing);
+  font-size: var(--typography-display-mobile-size);
+  line-height: var(--typography-display-mobile-line-height);
+}
+
+.cp .case-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3); /* 12px */
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-overline-size);
+  letter-spacing: var(--typography-overline-letter-spacing);
+  color: var(--color-body);
+}
+.cp .case-details p { margin: 0; }
+
+/* -------- imagens de largura total -------- */
+.cp .case-media {
+  width: 100%;
+  overflow: hidden;
+}
+.cp .case-media img { display: block; width: 100%; height: auto; }
+.cp .case-media--muted img { opacity: 0.8; }
+
+/* -------- colunas -------- */
+.cp .case-columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px mobile */
+  width: 100%;
+}
+
+.cp .case-col1, .cp .case-col2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px mobile */
+  width: 100%;
+}
+
+.cp .case-col2 { background-color: var(--color-background-alternative); padding: var(--spacing-12) var(--spacing-6); }
+
+.cp .case-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+}
+
+.cp .case-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--typography-h1-size);
+  letter-spacing: var(--typography-h1-letter-spacing);
+  color: var(--color-heading);
+  text-transform: uppercase;
+}
+
+.cp .case-h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--typography-h2-size);
+  letter-spacing: var(--typography-h2-letter-spacing);
+  color: var(--color-heading);
+  text-transform: uppercase;
+}
+
+.cp .case-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8); /* 32px — sem marcadores, só espaço entre os parágrafos */
+  width: 100%;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--typography-h3-size);
+  letter-spacing: var(--typography-h3-letter-spacing);
+  color: var(--color-body);
+  text-transform: uppercase;
+}
+.cp .case-results p { margin: 0; }
+
+.cp .case-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-body-size);
+  color: var(--color-body);
+  text-align: justify;
+}
+
+.cp .case-list {
+  margin: 0;
+  padding-left: 30px;
+  list-style: disc;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-body-size);
+  color: var(--color-body);
+  text-align: justify;
+}
+
+.cp .case-team {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-body);
+}
+.cp .case-team strong { font-weight: 700; }
+.cp .case-team p { margin: 0 0 var(--spacing-3); }
+
+.cp .case-brand { width: 32px; height: 32px; }
+
+/* -------- feedback -------- */
+.cp .case-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-6); /* 48px 24px mobile */
+  background-color: var(--color-background-alternative);
+}
+
+.cp .case-feedback__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+}
+.cp .case-feedback__inner h2, .cp .case-feedback__inner p { margin: 0; }
+
+.cp .case-feedback__quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--color-body);
+  max-width: 700px;
+}
+
+.cp .case-feedback__attribution {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-assignment-size);
+  letter-spacing: 4px;
+  color: var(--color-body-lighter);
+  text-transform: uppercase;
+}
+
+/* -------- "outros trabalhos" -------- */
+.cp .case-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px */
+  width: 100%;
+}
+
+.cp .case-related__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+}
+.cp .case-related__intro .button {
+  align-self: flex-start; /* botão não deve esticar (fill) — mantém a largura pelo padding interno */
+}
+
+.cp .case-related__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px */
+  width: 100%;
+}
+
+@media (min-width: 1280px) {
+  .cp.case-main {
+    gap: var(--spacing-24); /* 96px */
+    padding: var(--spacing-24) var(--spacing-39); /* 96px 156px */
+  }
+
+  .cp .case-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .cp .case-header .case-title-block { max-width: 700px; }
+  .cp .case-title { font-size: var(--typography-display-desktop-size); letter-spacing: var(--typography-display-header-letter-spacing); line-height: var(--typography-display-desktop-line-height); }
+
+  .cp .case-details { width: 220px; align-items: flex-end; text-align: right; }
+
+  .cp .case-columns { flex-direction: row; gap: var(--spacing-39); align-items: flex-start; }
+  .cp .case-col1 { flex: 1 0 0; max-width: 850px; gap: var(--spacing-12); }
+  .cp .case-col2 { flex: 1 0 0; max-width: 850px; padding: var(--spacing-12); gap: var(--spacing-12); }
+
+  .cp .case-feedback {
+    padding: var(--spacing-39); /* 156px */
+    align-items: center;
+  }
+
+  .cp .case-related { flex-direction: row; gap: var(--spacing-18); align-items: flex-start; } /* 72px */
+  .cp .case-related__intro { flex: 1 0 0; max-width: 850px; }
+  .cp .case-related__cards { display: contents; } /* os 2 cards viram itens diretos da linha, junto com o intro */
+  .cp .case-related__cards .card { flex: 1 0 0; }
+}
+
+/* -------- case CSAT (Hotmart · Central de Colaboradores) -------- */
+.cp .case-title__highlight { color: #ff4000; } /* destaque do título (Figma: #ff4000) */
+
+.cp .case-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px */
+  width: 100%;
+}
+.cp .case-gallery__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6); /* 24px no mobile */
+  width: 100%;
+}
+.cp .case-gallery__row .case-media { flex: 1 1 0; min-width: 0; }
+
+@media (min-width: 1280px) {
+  .cp .case-gallery__row { flex-direction: row; gap: 0; } /* par de imagens lado a lado, sem espaço (Figma) */
+}
