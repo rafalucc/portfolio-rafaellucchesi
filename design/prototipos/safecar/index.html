@@ -512,10 +512,9 @@
       function set(on) {
         box.classList.toggle('is-zoom', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         btn.setAttribute('aria-label', on ? 'Reduzir o dispositivo' : 'Ampliar o dispositivo'); btn.title = on ? 'Reduzir' : 'Ampliar';
-        if (on) { setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); }
       }
       btn.addEventListener('click', function () { set(!box.classList.contains('is-zoom')); });
-      box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-zoom')) { set(false); btn.focus(); } });
+      box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-zoom')) { set(false); btn.focus({preventScroll: true}); } });
     });
 
     /* white-label: um iframe por tema, todos no mesmo lugar; trocar a cor só alterna qual está visível (sem recarregar nem trocar o mockup) */
