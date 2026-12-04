@@ -391,3 +391,14 @@
 .cp .cp-proto__frame iframe, .cp .cp-hero-art iframe, .cp .cp-proto iframe { color-scheme: normal; background: transparent; }
 
 @media (prefers-reduced-motion: reduce) { .cp .cp-proto__frame { transition: none !important; } }
+
+/* Center the interactive stage without changing the block height or scroll. */
+@media (min-width: 1280px) {
+  .cp .cp-proto:has(.cp-zoom) { position: relative; }
+  .cp .cp-proto:has(.cp-zoom) .cp-proto__text { transition: opacity .25s ease; }
+  .cp .cp-proto.is-zoom .cp-proto__text { opacity: 0; visibility: hidden; pointer-events: none; }
+  .cp .cp-proto.is-zoom .cp-proto__stage { position: absolute; inset: 0; width: 100%; box-sizing: border-box; padding-inline: var(--spacing-6); }
+  .cp .cp-proto.is-zoom .cp-proto__frame { animation: cp-zoom-fade .4s ease both; }
+  @keyframes cp-zoom-fade { from { opacity: .55; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .cp .cp-proto.is-zoom .cp-proto__frame { animation: none; } .cp .cp-proto__text { transition: none !important; } }
