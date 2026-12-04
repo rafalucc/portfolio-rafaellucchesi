@@ -871,7 +871,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 @media (prefers-reduced-motion:reduce){.fence,.fence::after,.fade-in,.pop,.slide,.flash .scr .hs::after,.pro::before{animation:none}.toast{transition:none}}
 </style>
 
-<script>var QP=new URLSearchParams(location.search);if(QP.get('embed')){document.documentElement.classList.add('embed');if(QP.get('pad'))document.documentElement.style.setProperty('--ep',(+QP.get('pad'))+'px');Element.prototype.scrollIntoView=function(){};window.scrollTo=function(){};}</script>
+<script>var QP=new URLSearchParams(location.search);if(QP.get('embed')){document.documentElement.classList.add('embed');if(QP.get('p')==='car')document.documentElement.classList.add('embed-car');if(QP.get('pad'))document.documentElement.style.setProperty('--ep',(+QP.get('pad'))+'px');Element.prototype.scrollIntoView=function(){};window.scrollTo=function(){};}</script>
 <style>
 html.embed{color-scheme:normal!important}
 html.embed,html.embed body{background:transparent!important;margin:0}
@@ -879,6 +879,8 @@ html.embed .top,html.embed .stage-head,html.embed .flow-band,html.embed .about,h
 html.embed .band.stage-band{padding:0!important;background:transparent!important;border:0!important;min-height:0}
 html.embed .stage-band .in{padding:0 var(--ep,0px)!important;max-width:none!important}
 html.embed .fit{overflow:visible!important}
+html.embed.embed-car,html.embed.embed-car body{height:100%;overflow:hidden!important;padding:0!important}
+html.embed.embed-car .stage-band,html.embed.embed-car .stage-band .in,html.embed.embed-car .fit{height:100%!important;overflow:hidden!important}
 </style>
 <header class="band top">
   <div class="in">
@@ -1575,8 +1577,9 @@ function layout(){
   const w=fit.clientWidth;
   fit.classList.toggle('car-view',view!=='device');
   if(view==='device'){const s=Math.min(1,w/1546);scaler.style.transform=`translateX(${(w-1546*s)/2}px) scale(${s})`;fit.style.height=(909*s)+'px';return;}
-  const s=Math.min(1.15,w/CROP.w);
-  scaler.style.transform=`translate(${(w-CROP.w*s)/2-CROP.x*s}px,${-CROP.y*s}px) scale(${s})`;fit.style.height=(CROP.h*s)+'px';
+  const fixed=QP.get('embed')&&QP.get('p')==='car';
+  const s=fixed?Math.min(w/CROP.w,window.innerHeight/CROP.h):Math.min(1.15,w/CROP.w);
+  scaler.style.transform=`translate(${(w-CROP.w*s)/2-CROP.x*s}px,${(fixed?(window.innerHeight-CROP.h*s)/2:0)-CROP.y*s}px) scale(${s})`;fit.style.height=(CROP.h*s)+'px';
 }
 new ResizeObserver(layout).observe(fit);
 function setView(v){view=v;mountView();}
