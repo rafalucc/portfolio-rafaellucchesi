@@ -163,6 +163,7 @@
 .cp .case-team p { margin: 0 0 var(--spacing-3); }
 
 .cp .case-brand { width: 32px; height: 32px; }
+.cp .case-brand[src="/assets/logos/logo-umdeia.svg"] { width: 26px; height: 26px; }
 
 /* -------- feedback -------- */
 .cp .case-feedback {
