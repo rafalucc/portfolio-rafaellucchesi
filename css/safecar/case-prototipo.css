@@ -311,15 +311,9 @@
   .cp .cp-zoom .cp-zoom__out { display: none; }
   .cp .cp-proto.is-zoom .cp-zoom__in { display: none; }
   .cp .cp-proto.is-zoom .cp-zoom__out { display: block; }
-  .cp .cp-proto__frame { transition: width .35s ease; }
-  /* ampliado: o texto sai, o quadro fica só com o dispositivo, que cresce até caber (altura alvo --zh) */
-  .cp .cp-proto.is-zoom { --zh: clamp(925px, calc(100vh - 100px), 1100px); min-height: calc(var(--zh) + 18px + var(--spacing-6) + var(--spacing-24)); }
-  .cp .cp-proto.is-zoom .cp-proto__text { display: none; }
-  .cp .cp-proto.is-zoom .cp-proto__stage { flex: 1 1 100%; }
-  .cp .cp-proto.is-zoom .cp-proto__frame--mobile { max-width: none; width: calc(var(--zh) * 568 / 950); }
-  .cp .cp-proto.is-zoom .cp-proto__frame--watch { max-width: none; width: min(calc(var(--zh) * 305 / 450), 520px); }
-  .cp .cp-proto.is-zoom .cp-proto__frame--tablet, .cp .cp-proto.is-zoom .cp-proto__frame--card { max-width: none; width: min(100%, calc(var(--zh) * 2778 / 1676)); }
-  .cp .cp-proto.is-zoom .cp-proto__frame--car { max-width: none; width: min(calc(100% - var(--spacing-12)), calc(var(--zh) * 1322 / 825)); }
+  .cp .cp-proto__frame { transition: transform .4s ease, opacity .25s ease; transform-origin: center; }
+  .cp .cp-proto.is-zoom .cp-proto__frame { transform: scale(1.06); }
+  .cp .cp-proto.is-zoom .cp-proto__frame--tablet, .cp .cp-proto.is-zoom .cp-proto__frame--car, .cp .cp-proto.is-zoom .cp-proto__frame--benef { transform: scale(1.03); }
 }
 .cp .cp-zoom { width: 18px; height: 18px; } /* botão de zoom em 18px (ícone incluso) */
 .cp .cp-zoom .icon { width: 18px; height: 18px; }
@@ -346,7 +340,6 @@
 @media (min-width: 1280px) {
   .cp .cp-bf iframe.bf-live { display: block; }
   .cp .cp-bf.live-ph1 .bf-s-ph1, .cp .cp-bf.live-ph2 .bf-s-ph2, .cp .cp-bf.live-watch .bf-s-watch { display: none; }
-  .cp .cp-proto.is-zoom .cp-proto__frame--benef { max-width: none; width: min(100%, calc(var(--zh) * 1116 / 941)); }
 }
 .cp .cp-bf .bf-tag1, .cp .cp-bf .bf-tag2 { display: none; } /* a tag "protótipo navegável" só aparece onde há interação (≥1280) */
 @media (min-width: 1280px) { .cp .cp-bf .bf-tag1, .cp .cp-bf .bf-tag2 { display: inline-flex; } }
@@ -396,3 +389,5 @@
 
 /* iframes dos protótipos: sem fundo opaco (color-scheme igual ao do embed) */
 .cp .cp-proto__frame iframe, .cp .cp-hero-art iframe, .cp .cp-proto iframe { color-scheme: normal; background: transparent; }
+
+@media (prefers-reduced-motion: reduce) { .cp .cp-proto__frame { transition: none !important; } }
