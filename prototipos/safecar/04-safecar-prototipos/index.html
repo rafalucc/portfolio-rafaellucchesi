@@ -2065,7 +2065,7 @@ let mIntroSeen=false;
 function startMIntro(){clearTimeout(window.__miT);mLastScreen=null;mgo({...MINIT,screen:'intro',introStep:0});
   window.__miT=setTimeout(()=>{if(M.screen==='intro'&&!M.introStep)mgo({screen:'inicio',modal:null,introStep:0});},2700);}
 scalerM.appendChild(phone);
-function layoutM(){const w=fitM.clientWidth;if(!w)return;const s=Math.min(1,(w-8)/415);scalerM.style.transform=`translateX(${(w-415*s)/2}px) scale(${s})`;fitM.style.height=(860*s)+'px';}
+function layoutM(){const w=fitM.clientWidth;if(!w)return;const embedded=QP.get('embed')&&QP.get('p')==='mobile';const s=embedded?Math.min(1,(w-24)/415,(window.innerHeight-72)/860):Math.min(1,(w-8)/415);const top=embedded?Math.max(12,(window.innerHeight-860*s-48)/2):0;scalerM.style.transform=`translate(${(w-415*s)/2}px,${top}px) scale(${s})`;fitM.style.height=(embedded?window.innerHeight:860*s)+'px';}
 new ResizeObserver(layoutM).observe(fitM);
 
 /* mobile flow thumbnails */
