@@ -37,11 +37,11 @@
 .cp .cp-hero-block { display: flex; flex-direction: column; gap: 0; width: 100%; }
 
 /* ---- tl;dr ---- */
-.cp .cp-tldr { display: grid; grid-template-columns: 1fr; gap: var(--spacing-6); width: 100%; padding: var(--spacing-12) var(--spacing-6); background: var(--cp-alt); }
+.cp .cp-tldr { display: grid; grid-template-columns: 1fr; gap: var(--spacing-12); width: 100%; padding: var(--spacing-12) var(--spacing-6); background: var(--cp-alt); }
 .cp .cp-tldr__item { display: flex; flex-direction: column; gap: var(--spacing-6); }
 .cp .cp-tldr__label { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--typography-overline-size); letter-spacing: var(--typography-overline-letter-spacing); text-transform: uppercase; color: var(--color-body); }
 .cp .cp-code { margin: 0; font-family: var(--font-code); font-size: 16px; line-height: 1.4; text-transform: lowercase; color: var(--color-code); }
-@media (min-width: 1280px) { .cp .cp-tldr { grid-template-columns: repeat(6, 1fr); gap: var(--spacing-6); padding: var(--spacing-12); } }
+@media (min-width: 1280px) { .cp .cp-tldr { grid-template-columns: repeat(6, 1fr); gap: var(--spacing-12); padding: var(--spacing-12); } }
 
 /* ---- hero composição de devices ---- */
 .cp .cp-hero-art { position: relative; width: 100%; aspect-ratio: 1608 / 900; overflow: hidden; background: linear-gradient(rgba(0,160,252,.15), rgba(0,160,252,.15)), var(--cp-alt); }
