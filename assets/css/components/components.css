@@ -36,3 +36,6 @@
 @media(prefers-reduced-motion:no-preference) and (min-width:1280px){.navbar__logotype{animation:rl-logo-reveal 1.7s ease both}.navbar .tab,.navbar__actions>*{animation:rl-nav-in .45s cubic-bezier(.22,1,.36,1) 1.75s backwards}.navbar .tab:nth-child(2){animation-delay:1.81s}.navbar .tab:nth-child(3){animation-delay:1.87s}.navbar .tab:nth-child(4){animation-delay:1.93s}.navbar .tab:nth-child(5){animation-delay:1.99s}.navbar__actions>*{animation-delay:2.05s}}
 @keyframes rl-logo-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rl-nav-in{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:none}}
+
+/* Navbar wordmark only: crop the tagline from the original 420 × 76 SVG. Footer remains unchanged. */
+.navbar__logotype{width:235px;height:34px;mask-size:100% auto;-webkit-mask-size:100% auto;mask-position:center top;-webkit-mask-position:center top}
