@@ -17,3 +17,22 @@
   .navbar__nav .tab--active{background:var(--color-background-alternative);border-left:3px solid var(--color-primary)}
 }
 @media(min-width:1280px){.navbar__menu-toggle{display:none}}
+
+/* Shared navbar refresh */
+.navbar{gap:var(--spacing-4)}
+.navbar__brand{display:inline-flex;align-items:center;flex-shrink:0;color:var(--color-primary)}
+.navbar__brand:hover{color:var(--color-heading)}
+.navbar__logotype{display:none;width:235px;height:28px;background:currentColor;mask:url('/assets/images/home/logo-type.svg') center/contain no-repeat;-webkit-mask:url('/assets/images/home/logo-type.svg') center/contain no-repeat}
+.navbar__actions{display:none;align-items:center;gap:var(--spacing-1)}
+.navbar__lang{height:42px;padding:0 var(--spacing-2) 0 var(--spacing-4);gap:var(--spacing-2)}
+.navbar__lang-wrap{position:relative}
+.navbar__lang-wrap .menu{position:absolute;top:calc(100% + var(--spacing-1));right:0;z-index:30;min-width:128px;margin:0;padding:var(--spacing-1) 0;list-style:none;background:var(--color-background);border:1px solid var(--color-border-light)}
+.navbar__lang-wrap .menu[hidden]{display:none}
+.navbar__lang-wrap .menu__item{display:flex;align-items:center;gap:var(--spacing-2);height:var(--spacing-12);padding:0 var(--spacing-2);font-family:var(--font-heading);font-size:var(--typography-label-size);letter-spacing:var(--typography-label-letter-spacing);color:var(--color-body);cursor:pointer}
+.navbar__lang-wrap .menu__item span{width:24px;visibility:hidden}
+.navbar__lang-wrap .menu__item[aria-selected=true] span{visibility:visible}
+.navbar__lang-wrap .menu__item:hover,.navbar__lang-wrap .menu__item:focus-visible{background:var(--color-actived);color:var(--color-secondary);outline:none}
+@media(min-width:1280px){.navbar__brand .navbar__logo-mark{display:none}.navbar__logotype{display:block}.navbar__actions{display:flex}.navbar__nav{gap:var(--spacing-12)}}
+@media(prefers-reduced-motion:no-preference) and (min-width:1280px){.navbar__logotype{animation:rl-logo-reveal 1.7s ease both}.navbar .tab,.navbar__actions>*{animation:rl-nav-in .45s cubic-bezier(.22,1,.36,1) 1.75s backwards}.navbar .tab:nth-child(2){animation-delay:1.81s}.navbar .tab:nth-child(3){animation-delay:1.87s}.navbar .tab:nth-child(4){animation-delay:1.93s}.navbar .tab:nth-child(5){animation-delay:1.99s}.navbar__actions>*{animation-delay:2.05s}}
+@keyframes rl-logo-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rl-nav-in{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:none}}
