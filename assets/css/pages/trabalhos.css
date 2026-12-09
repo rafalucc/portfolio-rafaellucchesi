@@ -2,7 +2,7 @@
 .trabalhos-main{display:flex;flex-direction:column;align-items:center;width:100%;max-width:1920px;margin:0 auto;overflow:clip;gap:var(--spacing-12);padding:var(--spacing-12) var(--spacing-6)}
 .trabalhos-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-12);width:100%}
 .trabalhos-cards .card{min-width:0}
-.card__media--brand{display:flex;align-items:center;justify-content:center;background-color:var(--color-background);background-image:linear-gradient(to right,color-mix(in srgb,var(--color-primary) 22%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--color-primary) 22%,transparent) 1px,transparent 1px),radial-gradient(circle,color-mix(in srgb,var(--color-primary) 32%,transparent) .65px,transparent .85px);background-size:var(--spacing-20) var(--spacing-20),var(--spacing-20) var(--spacing-20),var(--spacing-4) var(--spacing-4);background-position:center center,center center,center center;transition:background-color .25s ease}
+.card__media--brand{display:flex;align-items:center;justify-content:center;background-color:var(--color-background);background-image:none;transition:background-color .25s ease}
  .card__brand-symbol{display:block;width:clamp(64px,28%,140px);aspect-ratio:1;background:var(--color-primary);transition:background-color .25s ease;-webkit-mask:var(--brand-cover-logo) center/contain no-repeat;mask:var(--brand-cover-logo) center/contain no-repeat}
 .card__media--hotmart{--brand-cover-color:#FF4000;--brand-cover-logo:url("/assets/logos/logo-hotmart.svg")}
 .card__media--devopness{--brand-cover-color:#786DFC;--brand-cover-logo:url("/assets/logos/logo-devopness.svg")}
@@ -35,3 +35,10 @@
 
 /* Mercantil: logo 3% larger, without changing other cards or cover dimensions. */
 .trabalhos-main .card__media--mercantil .card__brand-symbol{width:clamp(65.92px,28.84%,144.2px)}
+
+/* Devopness reference: 8px square grid, 1px dashed primary strokes. */
+.trabalhos-main .card__media--brand{position:relative;isolation:isolate}
+.trabalhos-main .card__media--brand::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--color-primary);opacity:.35;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M.5 0V8M0 .5H8' fill='none' stroke='white' stroke-width='1' stroke-dasharray='2 2'/%3E%3C/svg%3E");mask-size:8px 8px;mask-repeat:repeat;mask-position:center;transition:opacity .25s ease}
+@media(hover:hover){.trabalhos-main .card:hover .card__media--brand::before{opacity:0}}
+.trabalhos-main .card:focus-within .card__media--brand::before{opacity:0}
+@media(prefers-reduced-motion:reduce){.trabalhos-main .card__media--brand::before{transition:none}}
