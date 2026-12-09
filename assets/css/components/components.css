@@ -22,7 +22,7 @@
 .navbar{gap:var(--spacing-4)}
 .navbar__brand{display:inline-flex;align-items:center;flex-shrink:0;color:var(--color-primary)}
 .navbar__brand:hover{color:var(--color-heading)}
-.navbar__logotype{display:none;width:235px;height:28px;background:currentColor;mask:url('/assets/images/home/logo-type.svg') center/contain no-repeat;-webkit-mask:url('/assets/images/home/logo-type.svg') center/contain no-repeat}
+
 .navbar__actions{display:none;align-items:center;gap:var(--spacing-1)}
 .navbar__lang{height:42px;padding:0 var(--spacing-2) 0 var(--spacing-4);gap:var(--spacing-2)}
 .navbar__lang-wrap{position:relative}
@@ -33,9 +33,60 @@
 .navbar__lang-wrap .menu__item[aria-selected=true] span{visibility:visible}
 .navbar__lang-wrap .menu__item:hover,.navbar__lang-wrap .menu__item:focus-visible{background:var(--color-actived);color:var(--color-secondary);outline:none}
 @media(min-width:1280px){.navbar__brand .navbar__logo-mark{display:none}.navbar__logotype{display:block}.navbar__actions{display:flex}.navbar__nav{gap:var(--spacing-12)}}
-@media(prefers-reduced-motion:no-preference) and (min-width:1280px){.navbar__logotype{animation:rl-logo-reveal 1.7s ease both}.navbar .tab,.navbar__actions>*{animation:rl-nav-in .45s cubic-bezier(.22,1,.36,1) 1.75s backwards}.navbar .tab:nth-child(2){animation-delay:1.81s}.navbar .tab:nth-child(3){animation-delay:1.87s}.navbar .tab:nth-child(4){animation-delay:1.93s}.navbar .tab:nth-child(5){animation-delay:1.99s}.navbar__actions>*{animation-delay:2.05s}}
-@keyframes rl-logo-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes rl-nav-in{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:none}}
 
 /* Navbar wordmark only: crop the tagline from the original 420 × 76 SVG. Footer remains unchanged. */
-.navbar__logotype{width:235px;height:34px;mask-size:100% auto;-webkit-mask-size:100% auto;mask-position:center top;-webkit-mask-position:center top}
+
+
+.navbar__logotype {
+  display: none;
+  width: 235px;
+  height: 28px;
+  color: var(--color-primary);
+  transition: color 0.15s ease;
+}
+.navbar__logotype svg { display: block; width: 100%; height: 100%; }
+.navbar__brand:hover .navbar__logotype { color: var(--color-heading); } /* hover: letras na cor de heading */
+
+/* Escrita de entrada: a caneta (traços em #rl-pen) revela o logo uma única vez, ao carregar.
+   Só CSS; ao terminar, navbar.js remove a máscara e o logo fica estático. */
+.navbar__logotype .pen path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: logo-write var(--d) cubic-bezier(0.5, 0.05, 0.35, 1) var(--t) both;
+}
+.navbar__logotype .pen-fin { opacity: 0; animation: logo-fin 0.3s ease-out var(--t) both; } /* fios finos do pincel */
+@keyframes logo-write { to { stroke-dashoffset: 0; } }
+@keyframes logo-fin { to { opacity: 1; } }
+/* Entrada dos itens do menu (referência: harrygeorge.design, medida quadro a quadro):
+   cada item entra com opacidade 0→1 e deslize de -15px → 0, ~0.45s, ease-out forte.
+   Tabs em sequência (≈60ms entre elas); botões (idioma, tema) logo depois (≈70ms entre eles).
+   O logo é escrito primeiro; tabs e botões esperam o fim da escrita. Só CSS; sem "reduzir movimento". */
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navbar .tab,
+  .navbar__actions > * {
+    animation: nav-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  /* sequência: 1) logo escrito por inteiro (2s) → 2) tabs da esquerda para a direita → 3) botões */
+  .navbar .tab:nth-child(1) { animation-delay: 2.05s; }
+  .navbar .tab:nth-child(2) { animation-delay: 2.11s; }
+  .navbar .tab:nth-child(3) { animation-delay: 2.17s; }
+  .navbar .tab:nth-child(4) { animation-delay: 2.23s; }
+  .navbar .tab:nth-child(5) { animation-delay: 2.29s; }
+  .navbar__actions > :nth-child(1) { animation-delay: 2.55s; }
+  .navbar__actions > :nth-child(2) { animation-delay: 2.62s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__logotype .pen path { animation: none; stroke-dashoffset: 0; }
+  .navbar__logotype .pen-fin { animation: none; opacity: 1; }
+}
+
+@media(min-width:1280px){.navbar__logotype{display:block}}
