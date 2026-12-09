@@ -90,3 +90,8 @@
 }
 
 @media(min-width:1280px){.navbar__logotype{display:block}}
+
+/* Keep navigation visually stable between pages in the same area. */
+.navbar--static .tab,.navbar--static .navbar__actions > *,.navbar--static .navbar__logotype .pen path,.navbar--static .navbar__logotype .pen-fin{animation:none!important}
+.navbar--static .navbar__logotype .pen path{stroke-dashoffset:0}
+.navbar--static .navbar__logotype .pen-fin{opacity:1}
