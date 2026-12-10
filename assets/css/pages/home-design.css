@@ -1,0 +1,172 @@
+/* ============================================================
+   Home — Design (rota /design) — estilos específicos da página
+   Baseado em:
+   - Layout Desktop (node 1881:1829 — page-main, 1280–1920px)
+   - Layout Mobile  (node 1987:1816 — page-main, 320–1279px)
+   Por enquanto só a Hero; os cards entram na próxima etapa.
+   ============================================================ */
+
+.home-design {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: clip;
+  padding: var(--spacing-12) var(--spacing-6); /* 48px 24px mobile */
+}
+
+/* -------- hero -------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12); /* 48px mobile */
+  width: 100%;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-6); /* 24px mobile */
+}
+
+.hero__display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--typography-display-mobile-size);
+  line-height: var(--typography-display-mobile-line-height);
+  letter-spacing: var(--typography-display-header-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
+
+/* "DESDE 2009" — vetor manuscrito do Figma (1881:1833), inline para herdar a cor
+   primária do tema e para ser "escrito" por uma caneta: uma máscara de traços
+   (esqueleto de cada letra, na ordem de escrita) é revelada por stroke-dashoffset. */
+.hero__since {
+  display: block;
+  width: 292px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 574 / 76;
+  fill: var(--color-primary);
+  overflow: visible;
+}
+.hero__since .pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+.hero__intro {
+  margin: 0;
+  max-width: 756px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--typography-body-size);
+  line-height: normal;
+  text-align: justify;
+  color: var(--color-body);
+}
+
+@media (min-width: 1280px) {
+  .home-design {
+    padding: var(--spacing-24) var(--spacing-39); /* 96px 156px desktop */
+  }
+
+  .hero { gap: var(--spacing-18); } /* 72px — entre título (com DESDE 2009) e parágrafo */
+
+  .hero__title { gap: var(--spacing-8); } /* 32px */
+
+  .hero__display {
+    font-size: var(--typography-display-hero-size);
+    line-height: var(--typography-display-hero-line-height);
+  }
+
+  .hero__since { width: 574px; }
+}
+
+/* Efeito de digitação no Display: os caracteres aparecem um a um, como alguém
+   escrevendo num editor de texto, com cursor piscando. Controlado por
+   js/home-design.js. Sem JS ou com prefers-reduced-motion o texto aparece direto
+   (a classe .js-type só é adicionada quando há movimento permitido). */
+.js-type .hero__display:not(.is-ready) { visibility: hidden; }
+
+.hero__display .w { display: inline-block; white-space: nowrap; }
+.hero__display .c { opacity: 0; }
+.hero__display .c.on { opacity: 1; }
+
+/* cursor: largura zero (não desloca o texto), barra desenhada no ::after */
+.hero__caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+.hero__caret::after {
+  content: "";
+  position: absolute;
+  left: 0.03em;
+  bottom: -0.03em;
+  width: max(3px, 0.04em);
+  height: 0.8em;
+  background: var(--color-primary);
+}
+.hero__caret.is-blinking::after { animation: caret-blink 1s steps(1) infinite; }
+.hero__caret.is-done,
+.hero__caret.is-hidden { display: none; }
+
+@keyframes caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Escrita: só com JS e sem prefers-reduced-motion (classe .js-type). Os traços
+   começam ocultos; js/home-design.js adiciona .is-writing quando o título termina
+   de digitar e .is-done ao fim, removendo a máscara para o desenho final ficar
+   100% fiel ao vetor. */
+.js-type .hero__since:not(.is-writing):not(.is-done) .pen { stroke-dashoffset: 1.2; }
+.hero__since.is-writing .pen {
+  animation: since-pen var(--d) cubic-bezier(0.4, 0.1, 0.45, 1) var(--t) backwards;
+}
+@keyframes since-pen { from { stroke-dashoffset: 1.2; } to { stroke-dashoffset: 0; } }
+.hero__since.is-done .glyphs { mask: none; }
+
+/* Parágrafo auxiliar: entrada "slideInUp" (mesmo movimento do animate.css):
+   desliza de baixo para cima, deslocado pela própria altura (100%), até o lugar.
+   Aparece logo depois da escrita completa do "DESDE 2009" (js/home-design.js). */
+.js-type .hero__intro:not(.is-in) { opacity: 0; }
+.hero__intro.is-in { animation: slide-in-up 1s ease both; }
+
+@keyframes slide-in-up {
+  from { transform: translate3d(0, 100%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* Menu (só nesta página): o logo é escrito primeiro; tabs e botões ficam ocultos e
+   entram juntos com o parágrafo, logo depois do "DESDE 2009" (classe .nav-go no
+   <html>, adicionada por js/home-design.js). Reaproveita a animação nav-in do menu. */
+.js-type:not(.nav-go) .navbar .tab,
+.js-type:not(.nav-go) .navbar__actions > * { animation: none; opacity: 0; }
+
+.js-type.nav-go .navbar .tab:nth-child(1) { animation-delay: 0s; }
+.js-type.nav-go .navbar .tab:nth-child(2) { animation-delay: 0.06s; }
+.js-type.nav-go .navbar .tab:nth-child(3) { animation-delay: 0.12s; }
+.js-type.nav-go .navbar .tab:nth-child(4) { animation-delay: 0.18s; }
+.js-type.nav-go .navbar .tab:nth-child(5) { animation-delay: 0.24s; }
+.js-type.nav-go .navbar__actions > :nth-child(1) { animation-delay: 0.3s; }
+.js-type.nav-go .navbar__actions > :nth-child(2) { animation-delay: 0.37s; }
+
+/* Tokens da Hero, restritos à página. */
+.home-design { --typography-display-mobile-size:56px; --typography-display-mobile-line-height:64px; --typography-display-header-letter-spacing:-4px; --typography-display-hero-size:156px; --typography-display-hero-line-height:166px; }
+.hero__since .glyphs { mask:none; }
+.js-type .hero__since:not(.is-done) .glyphs { mask:url(#since-mask); }
+@media(max-width:1279px){.hero__display{font-size:clamp(32px, 9vw, 56px);line-height:1.14}.js-type .navbar--menu-open .tab{opacity:1;animation:none}}
+@media(prefers-reduced-motion:reduce){.hero__intro.is-in{animation:none}}
+
+@media(min-width:1280px){.js-type:not(.nav-go) .navbar .tab,.js-type:not(.nav-go) .navbar__actions > *{visibility:hidden;pointer-events:none}}
