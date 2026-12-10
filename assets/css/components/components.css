@@ -236,3 +236,9 @@
 @media(min-width:1280px){.footer:not(.footer--standalone) #theme-toggle,.footer:not(.footer--standalone) .footer__language{display:none}.footer__brand .button{padding-inline:var(--spacing-2)}}
 .footer__social{gap:var(--spacing-2)}
 @media(min-width:1280px){.footer__social{gap:var(--spacing-6)}}
+
+/* Session entrance: logo and menu may have been introduced independently. */
+.navbar--logo-static .pen path,.navbar--logo-static .pen-fin{animation:none!important}
+.navbar--logo-static .pen path{stroke-dashoffset:0}
+.navbar--logo-static .pen-fin{opacity:1}
+.navbar--menu-static .tab,.navbar--menu-static .navbar__actions > *{animation:none!important;opacity:1;visibility:visible;pointer-events:auto}
