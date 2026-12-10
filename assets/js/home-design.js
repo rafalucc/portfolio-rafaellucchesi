@@ -6,6 +6,11 @@
   if (!h) return;
   var root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    if(sessionStorage.getItem('rl-design-hero-introduced-v1')==='1') return;
+    sessionStorage.setItem('rl-design-hero-introduced-v1','1');
+    if(sessionStorage.getItem('rl-navbar-introduced-v1')==='1')root.classList.add('nav-go');
+  } catch(e){}
   root.classList.add('js-type');
 
   var label = h.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
