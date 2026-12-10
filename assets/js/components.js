@@ -35,14 +35,15 @@
     // Entrance animations are shared across routes for the current tab session.
     const pen=old.querySelector('.navbar__logotype g[mask]'),fin=old.querySelector('.navbar__logotype .pen-fin');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const logoSeen=animationSeen('rl-logo-introduced-v1'),navSeen=animationSeen('rl-navbar-introduced-v1');
+    const logoSeen=animationSeen('rl-navbar-logo-introduced-v2'),navSeen=animationSeen('rl-navbar-introduced-v2');
     old.classList.toggle('navbar--static',reduced||(logoSeen&&navSeen));
     if(logoSeen||reduced){old.classList.add('navbar--logo-static');if(pen)pen.removeAttribute('mask')}
-    else if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask')},{once:true});
+    else if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask');markAnimation('rl-navbar-logo-introduced-v2')},{once:true});
     if(navSeen||reduced)old.classList.add('navbar--menu-static');
-    markAnimation('rl-logo-introduced-v1');
-    if(!designHome||!document.documentElement.classList.contains('js-type')||navSeen||reduced)markAnimation('rl-navbar-introduced-v1');
-    else {const observer=new MutationObserver(()=>{if(document.documentElement.classList.contains('nav-go')){markAnimation('rl-navbar-introduced-v1');observer.disconnect()}});observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
+    if(reduced)markAnimation('rl-navbar-logo-introduced-v2');
+    if(reduced)markAnimation('rl-navbar-introduced-v2');
+    else if(!designHome||!document.documentElement.classList.contains('js-type')||navSeen){if(!navSeen)setTimeout(()=>markAnimation('rl-navbar-introduced-v2'),3100); }
+    else {const observer=new MutationObserver(()=>{if(document.documentElement.classList.contains('nav-go')){setTimeout(()=>markAnimation('rl-navbar-introduced-v2'),900);observer.disconnect()}});observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
     const trigger=old.querySelector('.navbar__lang'),menu=old.querySelector('.menu'),items=[...menu.querySelectorAll('[role="option"]')],theme=old.querySelector('.navbar__theme');
     const closeLang=(focus=false)=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()};
     trigger.addEventListener('click',()=>{if(!menu.hidden)return closeLang();menu.hidden=false;trigger.setAttribute('aria-expanded','true');(menu.querySelector('[aria-selected="true"]')||items[0]).focus()});
@@ -89,7 +90,7 @@ function animateFooter() {
   }
   function animationSeen(key){try{return sessionStorage.getItem(key)==='1'}catch(e){return false}}
   function markAnimation(key){try{sessionStorage.setItem(key,'1')}catch(e){}}
-  function renderHomeWordmark(){const el=document.querySelector(".home-headers__wordmark");if(!el)return;el.innerHTML=wordmarkSvg;const g=el.querySelector("g[mask]"),fin=el.querySelector(".pen-fin");const finish=()=>{if(g)g.removeAttribute("mask")};if(animationSeen('rl-logo-introduced-v1')||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add('navbar--logo-static');finish()}else if(fin)fin.addEventListener("animationend",finish,{once:true});markAnimation('rl-logo-introduced-v1');}
+  function renderHomeWordmark(){const el=document.querySelector(".home-headers__wordmark");if(!el)return;el.innerHTML=wordmarkSvg;const g=el.querySelector("g[mask]"),fin=el.querySelector(".pen-fin");const finish=()=>{if(g)g.removeAttribute("mask")};if(animationSeen('rl-home-logo-introduced-v2')||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add('navbar--logo-static');finish()}else if(fin)fin.addEventListener("animationend",finish,{once:true});markAnimation('rl-home-logo-introduced-v2');}
   function init(){initTheme();normalizeLegacyLinks();renderWorkCards();renderNavbar();renderHomeWordmark();renderFooter();animateFooter()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
