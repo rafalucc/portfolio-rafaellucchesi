@@ -39,13 +39,10 @@
   flex-shrink: 0;
   text-decoration: none;
 }
-.footer__symbol-link:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 4px; }
-.footer__symbol-link:hover .footer__symbol,
-.footer__symbol-link:focus-visible .footer__symbol { color: var(--color-secondary); }
+
 
 .footer__symbol {
   display: block;
-  transition: color 0.2s ease;
   width: 144px;
   height: auto;
   align-self: flex-start;
