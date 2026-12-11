@@ -69,7 +69,7 @@
 
   function finish() {
     var since = document.getElementById('since');
-    if (!since) { var i0 = document.querySelector('.hero__intro'); if (i0) i0.classList.add('is-in'); root.classList.add('nav-go'); }
+    if (!since) { var i0 = document.querySelector('.hero__intro'); if (i0) i0.classList.add('is-in'); root.classList.add('nav-go'); setTimeout(function(){root.classList.add('hero-done');document.dispatchEvent(new Event('hero:done'));},1000); }
     if (since) {
       (function () {
         since.classList.add('is-writing');
@@ -78,7 +78,8 @@
         setTimeout(function () {
           var intro = document.querySelector('.hero__intro');
           if (intro) intro.classList.add('is-in'); // slideInUp
-          root.classList.add('nav-go');            // tabs e botões do menu, junto com o parágrafo
+          root.classList.add('nav-go');
+          setTimeout(function(){root.classList.add('hero-done');document.dispatchEvent(new Event('hero:done'));},1000); // tabs e botões do menu, junto com o parágrafo
         }, total * 1000);
         // remove a máscara da escrita (desenho final = vetor original), sem efeito visível
         setTimeout(function () { since.classList.add('is-done'); try{sessionStorage.setItem('rl-design-hero-introduced-v5','1')}catch(e){} }, (total + 0.3) * 1000);
