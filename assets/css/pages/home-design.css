@@ -170,3 +170,5 @@
 @media(prefers-reduced-motion:reduce){.hero__intro.is-in{animation:none}}
 
 @media(min-width:1280px){.js-type:not(.nav-go) .navbar .tab,.js-type:not(.nav-go) .navbar__actions > *{visibility:hidden;pointer-events:none}}
+
+.js-type:not(.nav-go) .navbar.navbar--static .tab,.js-type:not(.nav-go) .navbar.navbar--static .navbar__actions > *{opacity:1;visibility:visible;pointer-events:auto;animation:none!important}
