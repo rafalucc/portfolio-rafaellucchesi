@@ -7,9 +7,9 @@
   var root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try {
-    if(sessionStorage.getItem('rl-design-hero-introduced-v2')==='1') return;
+    if(sessionStorage.getItem('rl-design-hero-introduced-v3')==='1') return;
 
-    if(sessionStorage.getItem('rl-navbar-introduced-v2')==='1')root.classList.add('nav-go');
+    if(sessionStorage.getItem('rl-area-navbar-v3-design')==='1')root.classList.add('nav-go');
   } catch(e){}
   root.classList.add('js-type');
 
@@ -81,7 +81,7 @@
           root.classList.add('nav-go');            // tabs e botões do menu, junto com o parágrafo
         }, total * 1000);
         // remove a máscara da escrita (desenho final = vetor original), sem efeito visível
-        setTimeout(function () { since.classList.add('is-done'); try{sessionStorage.setItem('rl-design-hero-introduced-v2','1')}catch(e){} }, (total + 0.3) * 1000);
+        setTimeout(function () { since.classList.add('is-done'); try{sessionStorage.setItem('rl-design-hero-introduced-v3','1')}catch(e){} }, (total + 0.3) * 1000);
       })();
     }
     caret.classList.add('is-blinking');
