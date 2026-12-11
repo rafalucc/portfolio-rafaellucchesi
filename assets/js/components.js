@@ -32,15 +32,28 @@
     const designHome=isDesign&&(path==='/design/'||path==='/design');tabs=`<a class="tab${(isDesign?designHome:path==='/')?' tab--active':''}" href="${prefix}${isDesign?'/design/':'/'}"${designHome?' aria-current="page"':''}>home</a>`+tabs;
     if(isDesign){const parts=tabs.match(/<a class="tab[^>]*>[\s\S]*?<\/a>/g);if(parts?.length===5)tabs=[parts[0],parts[1],parts[4],parts[3],parts[2]].join('');}
     old.innerHTML=`<a class="navbar__brand" aria-label="${isEn?'Go to Home':'Ir para a Home'}" href="${prefix||'/'}"><span class="navbar__logo-mark" aria-hidden="true"></span><span class="navbar__logotype" role="img" aria-label="Rafael Lucchesi">${wordmarkSvg}</span></a><button class="icon-button icon-button--tertiary icon-button--48 navbar__menu-toggle" type="button" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="${isEn?'Open menu':'Abrir menu'}"><svg class="navbar__menu-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="navbar-mobile-menu" class="navbar__nav" aria-label="${label}"><div class="tabs">${tabs}</div><div class="navbar__actions"><div class="navbar__lang-wrap"><button class="button button--tertiary navbar__lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="nav-language" aria-label="${isEn?'Language: English':'Idioma: português'}">${isEn?'en':'pt'}<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button><ul class="menu" id="nav-language" role="listbox" aria-label="${isEn?'Language':'Idioma'}" hidden>${['pt','en'].map(lang=>`<li class="menu__item" role="option" tabindex="-1" aria-selected="${lang===(isEn?'en':'pt')}" data-lang="${lang}"><span aria-hidden="true">✓</span>${lang}</li>`).join('')}</ul></div><button class="icon-button icon-button--tertiary icon-button--48 navbar__theme" type="button"></button></div></nav>`; 
-    // Independent entrance per area, shared by PT and EN.
+    // First visible menu entrance per area, shared across languages.
     const pen=old.querySelector('.navbar__logotype g[mask]'),fin=old.querySelector('.navbar__logotype .pen-fin');
     const area=isDesign?'design':isArte?'arte':'other';
-    const key='rl-area-navbar-v3-'+area;
+    const key='rl-area-navbar-v4-'+area;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const seen=animationSeen(key);
+    const root=document.documentElement;
     old.classList.toggle('navbar--static',seen||reduced||area==='other');
     if(seen||reduced||area==='other'){if(pen)pen.removeAttribute('mask')}
-    else {if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask')},{once:true});markAnimation(key);}
+    else {
+      if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask')},{once:true});
+      const complete=()=>markAnimation(key);
+      const last=old.querySelector('.navbar__actions > :last-child');
+      if(last)last.addEventListener('animationend',e=>{if(e.animationName==='nav-in')complete()});
+      // Desktop menu is hidden on mobile; only record after it is opened.
+      const mobile=old.querySelector('.navbar__menu-toggle');
+      if(mobile)mobile.addEventListener('click',()=>{if(innerWidth<1280)setTimeout(complete,900)},{once:true});
+      if(designHome&&root.classList.contains('js-type')&&!root.classList.contains('nav-go')){
+        const observer=new MutationObserver(()=>{if(root.classList.contains('nav-go')){observer.disconnect();if(innerWidth>=1280)setTimeout(complete,1000)}});
+        observer.observe(root,{attributes:true,attributeFilter:['class']});
+      }else if(innerWidth>=1280)setTimeout(complete,3300);
+    }
     const trigger=old.querySelector('.navbar__lang'),menu=old.querySelector('.menu'),items=[...menu.querySelectorAll('[role="option"]')],theme=old.querySelector('.navbar__theme');
     const closeLang=(focus=false)=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()};
     trigger.addEventListener('click',()=>{if(!menu.hidden)return closeLang();menu.hidden=false;trigger.setAttribute('aria-expanded','true');(menu.querySelector('[aria-selected="true"]')||items[0]).focus()});
