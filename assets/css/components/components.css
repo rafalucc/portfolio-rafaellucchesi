@@ -234,7 +234,10 @@
 .navbar--static .navbar__logotype .pen path{stroke-dashoffset:0}
 .navbar--static .navbar__logotype .pen-fin{opacity:1}
 
-@media(min-width:1280px){.footer:not(.footer--standalone) #theme-toggle,.footer:not(.footer--standalone) .footer__language{display:none}.footer__brand .button{padding-inline:var(--spacing-2)}}
+/* Footer controls are exclusive to standalone pages at every breakpoint. On pages with Navbar, language and theme live in the navigation (including its mobile menu). */
+.footer:not(.footer--standalone) #theme-toggle,
+.footer:not(.footer--standalone) .footer__language{display:none}
+@media(min-width:1280px){.footer__brand .button{padding-inline:var(--spacing-2)}}
 .footer__social{gap:var(--spacing-2)}
 @media(min-width:1280px){.footer__social{gap:var(--spacing-6)}}
 
