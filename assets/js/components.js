@@ -1,3 +1,14 @@
+/* R.L. Motion System — stable session keys, independent of asset versions. */
+(function(g){if(g.RLMotion)return;
+const prefix='rl-motion:',memory=new Set();
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen=id=>{try{return memory.has(id)||sessionStorage.getItem(prefix+id)==='1'}catch(e){return memory.has(id)}};
+const complete=id=>{memory.add(id);try{sessionStorage.setItem(prefix+id,'1')}catch(e){}};
+const root=document.documentElement;
+const emit=name=>{root.classList.add(name);document.dispatchEvent(new Event('rl-motion:'+name))};
+const timing=Object.freeze({typingStart:2400,caretLead:900,typingStep:85,typingJitter:60,wordPause:260,handwriting:2640,paragraph:1000,cardStagger:220,maskFinish:300,navbarFallback:3300});
+g.RLMotion=Object.freeze({seen,complete,reduced,emit,timing});
+})(window);
 (()=>{
   const wordmarkSvg=`<svg viewBox="0 0 705 84" aria-hidden="true" focusable="false"><defs><mask id="rl-glyph" maskUnits="userSpaceOnUse" x="0" y="0" width="705" height="84"><image href="/assets/images/home/logo-type-mask.png" width="705" height="84"/></mask><mask id="rl-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="705" height="84"><g transform="scale(1.88)" class="pen"><path pathLength="1" d="M2.2 26.7 L5.3 8.4 L7.6 2.7 L12.8 2.7 L16.4 3.9 L19.1 6.5 L19.7 9.2 L19.4 12.8 L18.6 14.9 L16.5 18.4 L11.2 22.6 L10.5 24.1 L11.3 27 L14.9 31.8 L17.2 34 L20.8 36.4 L25 40.3 L25 42.8" style="stroke-width:5.5;--t:0.08s;--d:0.08s"/><path pathLength="1" d="M1.6 41.9 L1 39.4 L1.9 35.3 L2.2 26.9" style="stroke-width:5.5;--t:0.17s;--d:0.02s"/><path pathLength="1" d="M29 31.7 L29.9 28.5 L33.3 21.8 L35.2 15.5 L35.9 11 L36.3 10.3 L37.6 9.5 L39.4 10.6 L40.9 16.1 L44.7 23.6 L48.9 30.3 L50 34.4" style="stroke-width:5.3;--t:0.22s;--d:0.05s"/><path pathLength="1" d="M49.9 34.5 L49.2 35 L47.1 35.2 L40.3 35 L30.1 35.7" style="stroke-width:5.3;--t:0.27s;--d:0.02s"/><path pathLength="1" d="M50.1 34.5 L53.6 35.9 L54.2 36.8" style="stroke-width:5.3;--t:0.30s;--d:0.02s"/><path pathLength="1" d="M35.5 7.1 L37.2 6.2 L38.6 6.3 L39.4 6.9" style="stroke-width:2.9;--t:0.33s;--d:0.02s"/><path pathLength="1" d="M59.7 37 L58.5 23.9 L58.5 20.5 L58.8 19.9 L60.7 18.7 L64.4 18.3 L70.6 18.4 L72.3 19.1" style="stroke-width:4.5;--t:0.38s;--d:0.03s"/><path pathLength="1" d="M59.8 8 L77.6 7.8 L79.7 8.1 L80.9 9.3" style="stroke-width:4.6;--t:0.42s;--d:0.02s"/><path pathLength="1" d="M56.1 19.1 L57 18.1" style="stroke-width:1.1;--t:0.45s;--d:0.02s"/><path pathLength="1" d="M88.2 9.4 L86.6 10.6 L85.5 16.5 L83.9 21.3 L80.3 28.3 L79.3 31.8" style="stroke-width:5.5;--t:0.49s;--d:0.02s"/><path pathLength="1" d="M80.4 35.7 L91 35 L98.1 35.2 L100.4 35 L101.2 34.4" style="stroke-width:5.5;--t:0.52s;--d:0.02s"/><path pathLength="1" d="M101.3 34.3 L100 30.1 L95.9 23.9 L91.8 16.2 L90.3 10.8 L89.8 10.1 L88.4 9.4" style="stroke-width:5.5;--t:0.55s;--d:0.03s"/><path pathLength="1" d="M101.4 34.4 L106 35.3 L112.4 34.5 L121.1 34.3" style="stroke-width:5.5;--t:0.59s;--d:0.02s"/><path pathLength="1" d="M86 7.1 L88.4 6 L90.5 7" style="stroke-width:2.5;--t:0.62s;--d:0.02s"/><path pathLength="1" d="M107.1 9.4 L108.2 10.2 L109.7 10.5 L121.8 10.5" style="stroke-width:4.5;--t:0.67s;--d:0.02s"/><path pathLength="1" d="M108.9 19.3 L110.9 20.2 L119.1 20.2" style="stroke-width:4.2;--t:0.70s;--d:0.02s"/><path pathLength="1" d="M132.5 5.8 L132.7 8.4 L131.9 12.5 L131.6 24.5 L131 28.3 L130.8 36.3 L132.1 37.6 L136.3 38.1 L137.8 39.7" style="stroke-width:5.6;--t:0.74s;--d:0.04s"/><path pathLength="1" d="M128.7 38.6 L130.1 39.9" style="stroke-width:1.7;--t:0.79s;--d:0.02s"/><path pathLength="1" d="M172.9 5.6 L173.1 8.6 L172.3 13.1 L172.1 23.1 L171.4 28.8 L171.2 36.2 L172.2 37.5 L177 38.2 L178.3 39.8" style="stroke-width:5.6;--t:0.84s;--d:0.04s"/><path pathLength="1" d="M169.1 38.5 L169.5 39.3 L170.4 39.9" style="stroke-width:1.5;--t:0.88s;--d:0.02s"/><path pathLength="1" d="M188.5 9.2 L189.3 13.7 L189 20.4 L190.5 28.3 L191.8 31.2 L194.1 34.8 L195.3 35.8 L198.1 36.4 L201.5 35.7 L203.5 33.3 L205.3 26 L206.2 12.7 L207 10.5 L208.1 9.7" style="stroke-width:6.1;--t:0.93s;--d:0.06s"/><path pathLength="1" d="M233.7 8.8 L229.8 8.9 L226.8 10 L221.7 15.1 L220.5 17.1 L219.8 19.5 L219.6 23.6 L220.1 26.9 L222 31.2 L226.9 35.8 L235.3 37.4 L238.3 37.3 L239.5 36.9" style="stroke-width:5.8;--t:1.00s;--d:0.05s"/><path pathLength="1" d="M259.8 8.8 L258.9 8.5 L256.4 9 L253.1 10.3 L250.8 12.5 L247.7 16.8 L246.6 20 L246.9 25.7 L247.9 28.7 L250.8 32.7 L254.3 35.2 L256.6 36.3 L265.6 36.4 L269.3 35.3" style="stroke-width:5.6;--t:1.08s;--d:0.05s"/><path pathLength="1" d="M283.6 9.7 L283.7 11.1 L282.7 15.3 L282.4 19.2 L282.9 23.6" style="stroke-width:5.9;--t:1.16s;--d:0.02s"/><path pathLength="1" d="M282.9 23.7 L281.9 25 L280.1 33.7" style="stroke-width:5.9;--t:1.19s;--d:0.02s"/><path pathLength="1" d="M280 33.8 L277.4 35.4 L276.8 37.5 L276.8 38.6 L278.3 39.9 L279.2 40" style="stroke-width:5.9;--t:1.22s;--d:0.02s"/><path pathLength="1" d="M290 35.6 L290 34.5 L291.9 29.9 L292.8 24.5" style="stroke-width:5.9;--t:1.25s;--d:0.02s"/><path pathLength="1" d="M292.8 24.4 L291.7 24 L283 23.7" style="stroke-width:5.9;--t:1.28s;--d:0.02s"/><path pathLength="1" d="M292.9 24.4 L295.5 18.7 L299.6 7.2 L300.9 5.4 L302.7 5" style="stroke-width:5.9;--t:1.31s;--d:0.02s"/><path pathLength="1" d="M314.4 34.5 L316.3 35 L324.9 34.2 L328.8 34.3" style="stroke-width:4.5;--t:1.36s;--d:0.02s"/><path pathLength="1" d="M314.8 9.4 L315.9 10.2 L317.4 10.5 L329.9 10.5" style="stroke-width:4.4;--t:1.39s;--d:0.02s"/><path pathLength="1" d="M316.8 19.4 L318.7 20.2 L326.9 20.2" style="stroke-width:4.2;--t:1.42s;--d:0.02s"/><path pathLength="1" d="M351.2 4.5 L345.9 5.6 L344.8 6.2 L343.2 9 L342.7 11.9 L343.5 13.5 L349.7 20.7 L351.2 23.4 L352.4 28.9 L351.9 34 L350.7 37.5 L348.3 38.7 L345.5 37.8 L344.8 36.9 L344.2 34.8" style="stroke-width:5.2;--t:1.46s;--d:0.05s"/><path pathLength="1" d="M347.8 41.5 L349.4 41.4" style="stroke-width:1.2;--t:1.52s;--d:0.02s"/><path pathLength="1" d="M372 20.2 L372.1 29.8 L371.4 36.4 L370.7 39.3 L369.2 40.1" style="stroke-width:5.3;--t:1.56s;--d:0.02s"/><path pathLength="1" d="M372.7 3.2 L372.9 3.7 L372.6 4" style="stroke-width:3.3;--t:1.59s;--d:0.02s"/><path pathLength="1" d="M372.6 5.9 L373.8 6.6 L374.3 7.4" style="stroke-width:3.3;--t:1.62s;--d:0.02s"/><path pathLength="1" d="M372.4 5.9 L371.6 6.8 L370.9 6.8" style="stroke-width:3.3;--t:1.65s;--d:0.02s"/></g><rect class="pen-fin" width="705" height="84" fill="#fff" style="--t:1.70s"/></mask></defs><g mask="url(#rl-pen)"><rect width="705" height="84" fill="currentColor" mask="url(#rl-glyph)"/></g></svg>`;
   const icons={
@@ -35,15 +46,15 @@
     // First visible menu entrance per area, shared across languages.
     const pen=old.querySelector('.navbar__logotype g[mask]'),fin=old.querySelector('.navbar__logotype .pen-fin');
     const area=isDesign?'design':isArte?'arte':'other';
-    const key='rl-area-navbar-v5-'+area;
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seen=animationSeen(key);
+    const key='navbar:'+area;
+    const reduced=RLMotion.reduced();
+    const seen=RLMotion.seen(key);
     const root=document.documentElement;
     old.classList.toggle('navbar--static',seen||reduced||area==='other');
     if(seen||reduced||area==='other'){if(pen)pen.removeAttribute('mask')}
     else {
       if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask')},{once:true});
-      const complete=()=>markAnimation(key);
+      const complete=()=>RLMotion.complete(key);
       const last=old.querySelector('.navbar__actions > :last-child');
       if(last)last.addEventListener('animationend',e=>{if(e.animationName==='nav-in')complete()});
       // Desktop menu is hidden on mobile; only record after it is opened.
@@ -52,7 +63,7 @@
       if(designHome&&root.classList.contains('js-type')&&!root.classList.contains('nav-go')){
         const observer=new MutationObserver(()=>{if(root.classList.contains('nav-go')){observer.disconnect();if(innerWidth>=1280)setTimeout(complete,1000)}});
         observer.observe(root,{attributes:true,attributeFilter:['class']});
-      }else if(innerWidth>=1280)setTimeout(complete,3300);
+      }else if(innerWidth>=1280)setTimeout(complete,RLMotion.timing.navbarFallback);
     }
     const trigger=old.querySelector('.navbar__lang'),menu=old.querySelector('.menu'),items=[...menu.querySelectorAll('[role="option"]')],theme=old.querySelector('.navbar__theme');
     const closeLang=(focus=false)=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()};
@@ -85,8 +96,6 @@
    ícones: fade + deslize (como as tabs) · símbolo: escrita traço a traço · botão: fade ·
    bandeiras e textos: escrita (varredura / letra a letra). Só CSS; este script apenas liga os estados. */
 function animateFooter(){const f=document.querySelector('.footer');if(!f)return;f.classList.remove('footer--pre','footer--in');const g=f.querySelector('.footer__symbol g[mask]');if(g)g.removeAttribute('mask');}
-  function animationSeen(key){try{return sessionStorage.getItem(key)==='1'}catch(e){return false}}
-  function markAnimation(key){try{sessionStorage.setItem(key,'1')}catch(e){}}
   function renderHomeWordmark(){const el=document.querySelector(".home-headers__wordmark");if(!el)return;el.innerHTML=wordmarkSvg;el.classList.add('navbar--logo-static');const g=el.querySelector("g[mask]");if(g)g.removeAttribute("mask");}
   function init(){initTheme();normalizeLegacyLinks();renderWorkCards();renderNavbar();renderHomeWordmark();renderFooter();animateFooter()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
