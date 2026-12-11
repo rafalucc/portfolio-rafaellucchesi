@@ -9,7 +9,7 @@
   try {
     if(sessionStorage.getItem('rl-design-hero-introduced-v3')==='1') return;
 
-    if(sessionStorage.getItem('rl-area-navbar-v3-design')==='1')root.classList.add('nav-go');
+    if(sessionStorage.getItem('rl-area-navbar-v4-design')==='1')root.classList.add('nav-go');
   } catch(e){}
   root.classList.add('js-type');
 
