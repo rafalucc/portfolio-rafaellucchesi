@@ -154,13 +154,13 @@
 .js-type:not(.nav-go) .navbar .tab,
 .js-type:not(.nav-go) .navbar__actions > * { animation: none; opacity: 0; }
 
-.js-type.nav-go .navbar .tab:nth-child(1) { animation-delay: 0s; }
-.js-type.nav-go .navbar .tab:nth-child(2) { animation-delay: 0.06s; }
-.js-type.nav-go .navbar .tab:nth-child(3) { animation-delay: 0.12s; }
-.js-type.nav-go .navbar .tab:nth-child(4) { animation-delay: 0.18s; }
-.js-type.nav-go .navbar .tab:nth-child(5) { animation-delay: 0.24s; }
-.js-type.nav-go .navbar__actions > :nth-child(1) { animation-delay: 0.3s; }
-.js-type.nav-go .navbar__actions > :nth-child(2) { animation-delay: 0.37s; }
+.js-type.nav-go .navbar:not(.navbar--static) .tab:nth-child(1) { animation-delay: 0s; }
+.js-type.nav-go .navbar:not(.navbar--static) .tab:nth-child(2) { animation-delay: 0.06s; }
+.js-type.nav-go .navbar:not(.navbar--static) .tab:nth-child(3) { animation-delay: 0.12s; }
+.js-type.nav-go .navbar:not(.navbar--static) .tab:nth-child(4) { animation-delay: 0.18s; }
+.js-type.nav-go .navbar:not(.navbar--static) .tab:nth-child(5) { animation-delay: 0.24s; }
+.js-type.nav-go .navbar:not(.navbar--static) .navbar__actions > :nth-child(1) { animation-delay: 0.3s; }
+.js-type.nav-go .navbar:not(.navbar--static) .navbar__actions > :nth-child(2) { animation-delay: 0.37s; }
 
 /* Tokens da Hero, restritos à página. */
 .home-design { --typography-display-mobile-size:56px; --typography-display-mobile-line-height:64px; --typography-display-header-letter-spacing:-4px; --typography-display-hero-size:156px; --typography-display-hero-line-height:166px; }
@@ -172,3 +172,5 @@
 @media(min-width:1280px){.js-type:not(.nav-go) .navbar .tab,.js-type:not(.nav-go) .navbar__actions > *{visibility:hidden;pointer-events:none}}
 
 .js-type:not(.nav-go) .navbar.navbar--static .tab,.js-type:not(.nav-go) .navbar.navbar--static .navbar__actions > *{opacity:1;visibility:visible;pointer-events:auto;animation:none!important}
+
+@media(prefers-reduced-motion:no-preference){.js-type.nav-go .navbar:not(.navbar--static) .tab,.js-type.nav-go .navbar:not(.navbar--static) .navbar__actions > *{animation-name:nav-in;animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}}
