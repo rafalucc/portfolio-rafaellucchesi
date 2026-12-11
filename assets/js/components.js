@@ -32,18 +32,15 @@
     const designHome=isDesign&&(path==='/design/'||path==='/design');tabs=`<a class="tab${(isDesign?designHome:path==='/')?' tab--active':''}" href="${prefix}${isDesign?'/design/':'/'}"${designHome?' aria-current="page"':''}>home</a>`+tabs;
     if(isDesign){const parts=tabs.match(/<a class="tab[^>]*>[\s\S]*?<\/a>/g);if(parts?.length===5)tabs=[parts[0],parts[1],parts[4],parts[3],parts[2]].join('');}
     old.innerHTML=`<a class="navbar__brand" aria-label="${isEn?'Go to Home':'Ir para a Home'}" href="${prefix||'/'}"><span class="navbar__logo-mark" aria-hidden="true"></span><span class="navbar__logotype" role="img" aria-label="Rafael Lucchesi">${wordmarkSvg}</span></a><button class="icon-button icon-button--tertiary icon-button--48 navbar__menu-toggle" type="button" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="${isEn?'Open menu':'Abrir menu'}"><svg class="navbar__menu-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="navbar-mobile-menu" class="navbar__nav" aria-label="${label}"><div class="tabs">${tabs}</div><div class="navbar__actions"><div class="navbar__lang-wrap"><button class="button button--tertiary navbar__lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="nav-language" aria-label="${isEn?'Language: English':'Idioma: português'}">${isEn?'en':'pt'}<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button><ul class="menu" id="nav-language" role="listbox" aria-label="${isEn?'Language':'Idioma'}" hidden>${['pt','en'].map(lang=>`<li class="menu__item" role="option" tabindex="-1" aria-selected="${lang===(isEn?'en':'pt')}" data-lang="${lang}"><span aria-hidden="true">✓</span>${lang}</li>`).join('')}</ul></div><button class="icon-button icon-button--tertiary icon-button--48 navbar__theme" type="button"></button></div></nav>`; 
-    // Entrance animations are shared across routes for the current tab session.
+    // Independent entrance per area, shared by PT and EN.
     const pen=old.querySelector('.navbar__logotype g[mask]'),fin=old.querySelector('.navbar__logotype .pen-fin');
+    const area=isDesign?'design':isArte?'arte':'other';
+    const key='rl-area-navbar-v3-'+area;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const logoSeen=animationSeen('rl-navbar-logo-introduced-v2'),navSeen=animationSeen('rl-navbar-introduced-v2');
-    old.classList.toggle('navbar--static',reduced||(logoSeen&&navSeen));
-    if(logoSeen||reduced){old.classList.add('navbar--logo-static');if(pen)pen.removeAttribute('mask')}
-    else if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask');markAnimation('rl-navbar-logo-introduced-v2')},{once:true});
-    if(navSeen||reduced)old.classList.add('navbar--menu-static');
-    if(reduced)markAnimation('rl-navbar-logo-introduced-v2');
-    if(reduced)markAnimation('rl-navbar-introduced-v2');
-    else if(!designHome||!document.documentElement.classList.contains('js-type')||navSeen){if(!navSeen)setTimeout(()=>markAnimation('rl-navbar-introduced-v2'),3100); }
-    else {const observer=new MutationObserver(()=>{if(document.documentElement.classList.contains('nav-go')){setTimeout(()=>markAnimation('rl-navbar-introduced-v2'),900);observer.disconnect()}});observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
+    const seen=animationSeen(key);
+    old.classList.toggle('navbar--static',seen||reduced||area==='other');
+    if(seen||reduced||area==='other'){if(pen)pen.removeAttribute('mask')}
+    else {if(fin)fin.addEventListener('animationend',()=>{if(pen)pen.removeAttribute('mask')},{once:true});markAnimation(key);}
     const trigger=old.querySelector('.navbar__lang'),menu=old.querySelector('.menu'),items=[...menu.querySelectorAll('[role="option"]')],theme=old.querySelector('.navbar__theme');
     const closeLang=(focus=false)=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()};
     trigger.addEventListener('click',()=>{if(!menu.hidden)return closeLang();menu.hidden=false;trigger.setAttribute('aria-expanded','true');(menu.querySelector('[aria-selected="true"]')||items[0]).focus()});
@@ -74,23 +71,10 @@
 /* Rodapé — animação de entrada (mesmo padrão do menu), disparada quando o rodapé aparece na tela:
    ícones: fade + deslize (como as tabs) · símbolo: escrita traço a traço · botão: fade ·
    bandeiras e textos: escrita (varredura / letra a letra). Só CSS; este script apenas liga os estados. */
-function animateFooter() {
-    const f=document.querySelector('.footer');if(!f)return;
-    const key='rl-footer-introduced-v1';
-    const finish=()=>{f.classList.remove('footer--pre','footer--in');const g=f.querySelector('.footer__symbol g[mask]');if(g)g.removeAttribute('mask')};
-    let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch(e){}
-    if(seen||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
-    f.classList.add('footer--pre');
-    const io=new IntersectionObserver(entries=>{
-      if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.35))return;
-      io.disconnect();if(animationSeen(key)){finish();return}try{sessionStorage.setItem(key,'1')}catch(e){}
-      f.classList.remove('footer--pre');f.classList.add('footer--in');
-      const fin=f.querySelector('.pen-fin');if(fin)fin.addEventListener('animationend',()=>{const g=f.querySelector('.footer__symbol g[mask]');if(g)g.removeAttribute('mask')},{once:true});
-    },{threshold:.35});io.observe(f);
-  }
+function animateFooter(){const f=document.querySelector('.footer');if(!f)return;f.classList.remove('footer--pre','footer--in');const g=f.querySelector('.footer__symbol g[mask]');if(g)g.removeAttribute('mask');}
   function animationSeen(key){try{return sessionStorage.getItem(key)==='1'}catch(e){return false}}
   function markAnimation(key){try{sessionStorage.setItem(key,'1')}catch(e){}}
-  function renderHomeWordmark(){const el=document.querySelector(".home-headers__wordmark");if(!el)return;el.innerHTML=wordmarkSvg;const g=el.querySelector("g[mask]"),fin=el.querySelector(".pen-fin");const finish=()=>{if(g)g.removeAttribute("mask")};if(animationSeen('rl-home-logo-introduced-v2')||matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add('navbar--logo-static');finish()}else if(fin)fin.addEventListener("animationend",finish,{once:true});markAnimation('rl-home-logo-introduced-v2');}
+  function renderHomeWordmark(){const el=document.querySelector(".home-headers__wordmark");if(!el)return;el.innerHTML=wordmarkSvg;el.classList.add('navbar--logo-static');const g=el.querySelector("g[mask]");if(g)g.removeAttribute("mask");}
   function init(){initTheme();normalizeLegacyLinks();renderWorkCards();renderNavbar();renderHomeWordmark();renderFooter();animateFooter()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
