@@ -35,7 +35,7 @@
     // First visible menu entrance per area, shared across languages.
     const pen=old.querySelector('.navbar__logotype g[mask]'),fin=old.querySelector('.navbar__logotype .pen-fin');
     const area=isDesign?'design':isArte?'arte':'other';
-    const key='rl-area-navbar-v4-'+area;
+    const key='rl-area-navbar-v5-'+area;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const seen=animationSeen(key);
     const root=document.documentElement;
