@@ -1,6 +1,6 @@
 :root {
  --motion-duration-navbar:450ms;
- --motion-duration-card:1100ms;
+ --motion-duration-card:700ms;
  --motion-duration-feedback:400ms;
  --motion-duration-paragraph:1000ms;
  --motion-easing-enter:cubic-bezier(.22,1,.36,1);
